@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183653">
+<title>Contemplar con María | El Santo Rosario</title>
+
+<style>
+:root {
+  --azul: #183653;
+  --dorado: #B89A61;
+  --marfil: #F3EBDD;
+  --granate: #713F43;
+  --texto: #354454;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: var(--marfil);
+  color: var(--texto);
+}
+
+header {
+  background: var(--azul);
+  color: var(--marfil);
+  text-align: center;
+  padding: 45px 20px;
+  border-bottom: 5px solid var(--dorado);
+}
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.intro h2 {
+  color: var(--azul);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ded3c0;
+  border-top: 5px solid var(--dorado);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 3px 10px #18365312;
+}
+
+.card h3 {
+  color: var(--azul);
+  margin-top: 0;
+}
+
+.days {
+  color: var(--granate);
+  font-weight: bold;
+  margin: 12px 0 20px;
+}
+
+button {
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--granate);
+}
+
+.module {
+  display: none;
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.module h2 {
+  color: var(--azul);
+}
+
+.module li {
+  margin: 14px 0;
+  line-height: 1.5;
+}
+
+.back {
+  margin-top: 20px;
+  background: var(--granate);
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--azul);
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Contemplar con María</h1>
+  <p>El Santo Rosario</p>
+  <p>Un encuentro con Jesús a través de María</p>
+</header>
+
+<main>
+
+<section id="inicio">
+  <div class="intro">
+    <h2>Los misterios del Santo Rosario</h2>
+    <p>Elige el grupo de misterios según el día de la semana.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <h3>Misterios Gozosos</h3>
+      <p>Contemplamos la alegría de la Encarnación y la infancia de Jesús.</p>
+      <p class="days">Lunes y sábado</p>
+      <button onclick="abrirModulo('gozosos')">Entrar</button>
+    </article>
+
+    <article class="card">
+      <h3>Misterios Dolorosos</h3>
+      <p>Acompañamos a Jesús en su pasión y entrega por nosotros.</p>
+      <p class="days">Martes y viernes</p>
+      <button onclick="abrirModulo('dolorosos')">Entrar</button>
+    </article>
+
+    <article class="card">
+      <h3>Misterios Gloriosos</h3>
+      <p>Contemplamos la Resurrección y la gloria de Cristo y María.</p>
+      <p class="days">Miércoles y domingo</p>
+      <button onclick="abrirModulo('gloriosos')">Entrar</button>
+    </article>
+
+    <article class="card">
+      <h3>Misterios Luminosos</h3>
+      <p>Descubrimos la vida pública y la misión de Jesús.</p>
+      <p class="days">Jueves</p>
+      <button onclick="abrirModulo('luminosos')">Entrar</button>
+    </article>
+
+  </div>
+</section>
+
+<section id="gozosos" class="module">
+  <h2>Misterios Gozosos</h2>
+  <p>Lunes y sábado</p>
+  <ol>
+    <li>La Anunciación del ángel a María.</li>
+    <li>La Visitación de María a su prima Isabel.</li>
+    <li>El nacimiento de Jesús en Belén.</li>
+    <li>La presentación de Jesús en el templo.</li>
+    <li>El Niño Jesús perdido y hallado en el templo.</li>
+  </ol>
+  <button class="back" onclick="volver()">Volver</button>
+</section>
+
+<section id="dolorosos" class="module">
+  <h2>Misterios Dolorosos</h2>
+  <p>Martes y viernes</p>
+  <ol>
+    <li>La oración de Jesús en el huerto.</li>
+    <li>La flagelación del Señor.</li>
+    <li>La coronación de espinas.</li>
+    <li>Jesús carga con la cruz camino del Calvario.</li>
+    <li>La crucifixión y muerte de Jesús.</li>
+  </ol>
+  <button class="back" onclick="volver()">Volver</button>
+</section>
+
+<section id="gloriosos" class="module">
+  <h2>Misterios Gloriosos</h2>
+  <p>Miércoles y domingo</p>
+  <ol>
+    <li>La Resurrección del Señor.</li>
+    <li>La Ascensión del Señor.</li>
+    <li>La venida del Espíritu Santo.</li>
+    <li>La Asunción de María al cielo.</li>
+    <li>La coronación de María como Reina del cielo y de la tierra.</li>
+  </ol>
+  <button class="back" onclick="volver()">Volver</button>
+</section>
+
+<section id="luminosos" class="module">
+  <h2>Misterios Luminosos</h2>
+  <p>Jueves</p>
+  <ol>
+    <li>El Bautismo de Jesús en el Jordán.</li>
+    <li>La autorrevelación de Jesús en las bodas de Caná.</li>
+    <li>El anuncio del Reino de Dios y la invitación a la conversión.</li>
+    <li>La Transfiguración del Señor.</li>
+    <li>La institución de la Eucaristía.</li>
+  </ol>
+  <button class="back" onclick="volver()">Volver</button>
+</section>
+
+</main>
+
+<footer>
+  <p>Contemplar con María · El Santo Rosario</p>
+</footer>
+
+<script>
+function abrirModulo(id) {
+  document.getElementById('inicio').style.display = 'none';
+  document.querySelectorAll('.module').forEach(modulo => {
+    modulo.style.display = 'none';
+  });
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function volver() {
+  document.querySelectorAll('.module').forEach(modulo => {
+    modulo.style.display = 'none';
+  });
+  document.getElementById('inicio').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
