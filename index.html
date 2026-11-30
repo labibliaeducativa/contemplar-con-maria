@@ -144,13 +144,36 @@ footer {
 <body>
 
 <header>
+  
   <h1>Contemplar con María</h1>
   <p>El Santo Rosario</p>
   <p>Un encuentro con Jesús a través de María</p>
 </header>
 
 <main>
+<section id="hoy-iglesia">
+  <div class="intro">
+    <h2>Hoy en la Iglesia</h2>
+    <p id="fecha-liturgica"></p>
+    <p id="tiempo-liturgico">Tiempo litúrgico</p>
+    <h3 id="celebracion-dia">Celebración del día</h3>
+    <p id="descripcion-liturgica">
+      Aquí encontrarás la celebración y una breve reflexión del día.
+    </p>
+  </div>
+</section>
 
+<section id="hoy-contemplamos">
+  <div class="intro">
+    <h2>Hoy contemplamos</h2>
+    <p id="misterios-del-dia">
+      Descubre los misterios del Rosario correspondientes al día de hoy.
+    </p>
+    <button id="comenzar-rosario" onclick="abrirRosarioDelDia()">
+      Comenzar el Rosario
+    </button>
+  </div>
+</section>
 <section id="inicio">
   <div class="intro">
     <h2>Los misterios del Santo Rosario</h2>
