@@ -288,6 +288,26 @@ function volver() {
   document.getElementById('inicio').style.display = 'block';
   window.scrollTo(0, 0);
 }
+ function abrirRosarioDelDia() {
+  const dia = new Date().getDay();
+
+  const misterios = {
+    0: { nombre: 'Misterios Gloriosos', modulo: 'gloriosos' },
+    1: { nombre: 'Misterios Gozosos', modulo: 'gozosos' },
+    2: { nombre: 'Misterios Dolorosos', modulo: 'dolorosos' },
+    3: { nombre: 'Misterios Gloriosos', modulo: 'gloriosos' },
+    4: { nombre: 'Misterios Luminosos', modulo: 'luminosos' },
+    5: { nombre: 'Misterios Dolorosos', modulo: 'dolorosos' },
+    6: { nombre: 'Misterios Gozosos', modulo: 'gozosos' }
+  };
+
+  const rosario = misterios[dia];
+
+  document.getElementById('misterios-del-dia').textContent =
+    'Hoy corresponden los ' + rosario.nombre + '.';
+
+  abrirModulo(rosario.modulo);
+ } 
 </script>
 
 </body>
