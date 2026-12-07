@@ -329,28 +329,38 @@ function volver() {
   document.getElementById('inicio').style.display = 'block';
   window.scrollTo(0, 0);
 }
- function abrirRosarioDelDia() {
-  const dia = new Date().getDay();
+   function abrirRosarioDelDia() {
+    const liturgia = CALENDARIO_LITURGICO_VE.obtenerHoy();
+    abrirModulo(liturgia.misterioId);
+  }
 
-  const misterios = {
-    0: { nombre: 'Misterios Gloriosos', modulo: 'gloriosos' },
-    1: { nombre: 'Misterios Gozosos', modulo: 'gozosos' },
-    2: { nombre: 'Misterios Dolorosos', modulo: 'dolorosos' },
-    3: { nombre: 'Misterios Gloriosos', modulo: 'gloriosos' },
-    4: { nombre: 'Misterios Luminosos', modulo: 'luminosos' },
-    5: { nombre: 'Misterios Dolorosos', modulo: 'dolorosos' },
-    6: { nombre: 'Misterios Gozosos', modulo: 'gozosos' }
-  };
+  function iniciarLiturgiaVenezuela() {
+    if (typeof CALENDARIO_LITURGICO_VE === 'undefined') return;
+    const hoy = CALENDARIO_LITURGICO_VE.obtenerHoy();
+    const coloresHex = {
+      morado: '#6a1b9a',
+      blanco: '#d4af37',
+      verde: '#2e7d32',
+      rojo: '#c62828',
+      rosado: '#ad1457'
+    };
+    const puntoColor = coloresHex[hoy.color] || '#2e7d32';
 
-  const rosario = misterios[dia];
-
-  document.getElementById('misterios-del-dia').textContent =
-    'Hoy corresponden los ' + rosario.nombre + '.';
-
-  abrirModulo(rosario.modulo);
- } 
+    document.getElementById('fecha-liturgica').textContent = hoy.fechaTexto + ' · Venezuela';
+    document.getElementById('tiempo-liturgico').innerHTML =
+      '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' +
+      puntoColor + ';margin-right:6px;"></span>' + hoy.tiempo + ' (' + hoy.grado + ')';
+    document.getElementById('celebracion-dia').textContent = hoy.celebracion;
+    document.getElementById('descripcion-liturgica').textContent =
+      'Calendario Litúrgico de la Conferencia Episcopal Venezolana.';
+    document.getElementById('misterios-del-dia').textContent =
+      'Hoy contemplamos los ' + hoy.misterioNombre + '.';
+  }
+</script>
+<script src="calendario-liturgico-ve.js"></script>
+<script>
+  iniciarLiturgiaVenezuela();
 </script>
 
 </body>
 </html>
-
