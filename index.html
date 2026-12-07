@@ -282,7 +282,9 @@ footer {
       </audio>
     </li>
   </ol>
-  <button class="back" onclick="volver()">Volver</button>
+    <button class="back" onclick="volver(); detenerTodosLosAudios()">Volver</button>
+</section>
+  
 </section>
   
     
@@ -325,7 +327,6 @@ footer {
   <button class="back" onclick="volver()">Volver</button>
 </section>
 
-</main>
 </main>
 
 <div style="max-width: 650px; margin: 28px auto 10px; padding: 18px 20px; background: #fbf7ef; border-radius: 14px; border: 1px solid #c5a15b; text-align: center;">
@@ -385,11 +386,35 @@ function volver() {
     document.getElementById('misterios-del-dia').textContent =
       'Hoy contemplamos los ' + hoy.misterioNombre + '.';
   }
-</script>
-<script src="calendario-liturgico-ve.js"></script>
-<script>
-  iniciarLiturgiaVenezuela();
-</script>
+    <script>
+      iniciarLiturgiaVenezuela();
+    </script>
+
+    <!-- Script inteligente para control de audios del Santo Rosario -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const audios = document.querySelectorAll('audio');
+
+        // 1. Pausar automáticamente los demás audios al dar Play a uno
+        audios.forEach(audioActual => {
+          audioActual.addEventListener('play', () => {
+            audios.forEach(otroAudio => {
+              if (otroAudio !== audioActual && !otroAudio.paused) {
+                otroAudio.pause();
+              }
+            });
+          });
+        });
+
+        // 2. Detener y reiniciar audios al tocar "Volver"
+        window.detenerTodosLosAudios = function() {
+          audios.forEach(audio => {
+            audio.pause();
+            audio.currentTime = 0;
+          });
+        };
+      });
+    </script>
 
 </body>
 </html>
